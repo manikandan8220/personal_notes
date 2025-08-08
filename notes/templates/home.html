@@ -1,0 +1,12 @@
+<!-- notes/templates/home.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to the Baby Care Notes App</h1>
+<p>This is your personal space to create, manage, and edit your baby care notes securely.</p>
+{% if user.is_authenticated %}
+    <p><a href="{% url 'note-list' %}">Go to My Notes</a></p>
+{% else %}
+    <p>Please <a href="{% url 'login' %}">Login</a> to manage your notes.</p>
+{% endif %}
+{% endblock %}
